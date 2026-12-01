@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move two hydrophones and compare how angle uncertainty changes the estimated intersection of their bearings.">
+  <title>Hydrophone Bearing Intersection Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab bearing">
+  <header class="intro">
+    <div><h1>Hydrophone Bearing Intersection Lab</h1><p>Move two hydrophones and compare how angle uncertainty changes the estimated intersection of their bearings.</p></div>
+    <a href="https://github.com/netcodermike/hydrophone-bearing-intersection-lab">Project source ↗</a>
+  </header>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="display-heading">
+      <h2 id="display-heading">Simulated bearing geometry</h2>
+      <svg id="plot" class="plot" viewBox="0 0 660 466" role="img" aria-label="Synthetic grid with two bearing rays and their intersection"></svg>
+      <dl id="stats" class="stats"></dl>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Controls</h2>
+
+        <label>A position <output id="left-value"></output><input id="left" type="range" min="-9" max="1" step=".5" value="-6"></label>
+        <label>B position <output id="right-value"></output><input id="right" type="range" min="-1" max="9" step=".5" value="6"></label>
+        <label>A bearing <output id="first-value"></output><input id="first" type="range" min="-70" max="70" step="1" value="37"></label>
+        <label>B bearing <output id="second-value"></output><input id="second" type="range" min="-70" max="70" step="1" value="-37"></label>
+        <label>Uncertainty per bearing <output id="error-value"></output><input id="error" type="range" min="0" max="15" step=".5" value="5"></label>
+        <div class="actions"><button id="reset" type="button">Reset classroom example</button></div>
+
+      <details><summary>How it works</summary><p>This classroom model uses synthetic positions and ideal rays. The shaded area is the overlap of the two angle ranges inside the plotted window. Parallel rays and intersections behind a sensor have no unique forward fix.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
