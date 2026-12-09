@@ -10,6 +10,8 @@ This classroom model uses synthetic positions and ideal rays. The shaded area is
 
 ## Run and verify
 
+Select **Set B uncertainty separately** to compare unequal measurement errors. The nominal fix stays put while the shaded overlap changes.
+
 Run `python -m http.server 8000` from this directory and open [localhost:8000](http://localhost:8000/). No JavaScript dependencies or accounts are required.
 
 Run `node --test` with Node.js 22 or newer to verify the model.

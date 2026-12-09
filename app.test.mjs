@@ -1,6 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bearingDemo, intersectRays } from './app.mjs';
+import { bearingDemo, clipBearing, intersectRays } from './app.mjs';
+
+test('tolerance at a clipping boundary never extrapolates beyond the segment', () => {
+  const polygon = [[-5e-10, 1], [-2e-9, 2], [1, 2], [1, 1]];
+  const clipped = clipBearing(polygon, { position: [0, 0], bearing: 0 }, 0);
+  assert.ok(clipped.length > 0);
+  assert.ok(clipped.every(([, y]) => y >= 1 && y <= 2));
+});
+
+test('separate bearing errors alter overlap but preserve the nominal fix', () => {
+  const shared = bearingDemo(-6, 6, 37, -37, 5);
+  const exactB = bearingDemo(-6, 6, 37, -37, 5, 0);
+  assert.deepEqual(exactB.point, shared.point);
+  assert.ok(shared.overlapArea > 1);
+  assert.ok(exactB.overlapArea < 1e-9);
+  assert.throws(() => bearingDemo(-6, 6, 37, -37, 5, -1), RangeError);
+});
 
 test('symmetric synthetic bearings intersect halfway across the baseline', () => {
   const report = bearingDemo(-6, 6, 45, -45, 6);
